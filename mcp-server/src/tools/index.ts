@@ -9,6 +9,7 @@ const {
 } = agentTeamsControllerModule;
 
 import { registerCrossTeamTools } from './crossTeamTools';
+import { registerGmailTools } from './gmailTools';
 import { registerKanbanTools } from './kanbanTools';
 import { registerLeadTools } from './leadTools';
 import { registerMessageTools } from './messageTools';
@@ -54,6 +55,7 @@ export function registerTools(server: Pick<FastMCP, 'addTool'>, profile: McpTool
     return;
   }
   // Board tools resolve their team in one place, so a per-project team works through every one.
+  registerGmailTools(server);
   const boards = withProjectBoards(server);
   for (const group of AGENT_TEAMS_MCP_REGISTRATION_GROUPS) {
     group.register(boards);
