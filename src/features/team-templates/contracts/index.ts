@@ -1,6 +1,7 @@
 export interface TeamTemplateV1 {
   schemaVersion: 1;
   id:
+    | 'captain-development'
     | 'software-product'
     | 'marketing'
     | 'content'
