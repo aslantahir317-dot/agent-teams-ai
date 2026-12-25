@@ -163,9 +163,11 @@ export function registerGmailTools(server: Pick<FastMCP, 'addTool'>) {
           });
           const user = (await userResponse.json()) as { email?: string };
           if (!user.email) throw new Error('Google did not return the account email.');
+          const previousTokens = await loadTokens();
+          const refreshToken = result.refresh_token ?? previousTokens?.refresh_token;
           await saveTokens({
             access_token: accessToken,
-            ...(result.refresh_token ? { refresh_token: String(result.refresh_token) } : {}),
+            ...(refreshToken ? { refresh_token: String(refreshToken) } : {}),
             expires_at: Date.now() + Number(result.expires_in ?? 3600) * 1000,
             email: user.email,
           });
